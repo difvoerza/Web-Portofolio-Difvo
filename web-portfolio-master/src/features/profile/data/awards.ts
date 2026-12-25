@@ -12,6 +12,16 @@ export const AWARDS: Award[] = [
       "Certificate of Achievement (Bandung, 23 December 2026) for advancing to the semifinals with Team Katanya Apa Aja Wes in the STACK GDGoC ITB Hackathon 2026. Project: Tactical Student Project Collaboration Platform: An Anti-Ghosting & Proof-of-Work Ecosystem (Next.js, TypeScript, Tailwind CSS, Supabase & PostgreSQL RLS).",
     referenceLink:
       "/certified%20and%20achievement/STACK%202026%20-%20Semifinalis%20-%201204%20-%20Difvo%20Erza%20Guritno%20-%20Katanya%20Apa%20Aja%20Wes.pdf",
+    links: [
+      {
+        label: "View certificate",
+        url: "/certified%20and%20achievement/STACK%202026%20-%20Semifinalis%20-%201204%20-%20Difvo%20Erza%20Guritno%20-%20Katanya%20Apa%20Aja%20Wes.pdf",
+      },
+      {
+        label: "View abstract",
+        url: "/certified%20and%20achievement/Tactical%20Student%20Project%20Collaboration%20Platform%20An%20Anti-Ghosting%20%26%20Proof-of-Work%20Ecosystem.pdf",
+      },
+    ],
   },
   {
     id: "gayatama-5-finalist-2026",

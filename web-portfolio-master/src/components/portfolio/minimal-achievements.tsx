@@ -22,7 +22,7 @@ interface UnifiedCredential {
   badge?: string;
   credentialId?: string;
   description?: string;
-  url?: string;
+  links?: { label: string; url: string }[];
 }
 
 function normalizeCertification(
@@ -38,9 +38,9 @@ function normalizeCertification(
     dateLabel: parsed.isValid() ? parsed.format("MMM YYYY") : cert.issueDate,
     sortDate: parsed.isValid() ? parsed.valueOf() : 0,
     credentialId: cert.credentialID || undefined,
-    url:
+    links:
       cert.credentialURL && cert.credentialURL !== "#"
-        ? cert.credentialURL
+        ? [{ label: "Verify credential", url: cert.credentialURL }]
         : undefined,
   };
 }
@@ -62,10 +62,12 @@ function normalizeAward(award: AwardType): UnifiedCredential {
     sortDate: parsed.isValid() ? parsed.valueOf() : 0,
     badge: award.prize,
     description: award.description,
-    url:
-      award.referenceLink && award.referenceLink !== "#"
-        ? award.referenceLink
-        : undefined,
+    links:
+      award.links && award.links.length > 0
+        ? award.links
+        : award.referenceLink && award.referenceLink !== "#"
+          ? [{ label: "View reference", url: award.referenceLink }]
+          : undefined,
   };
 }
 
@@ -166,7 +168,9 @@ export function MinimalAchievements({
           {items.map((item) => {
             const isOpen = openKey === item.id;
             const hasDetails = Boolean(
-              item.description || item.credentialId || item.url
+              item.description ||
+                item.credentialId ||
+                (item.links && item.links.length > 0)
             );
 
             return (
@@ -246,21 +250,22 @@ export function MinimalAchievements({
                             Credential ID: {item.credentialId}
                           </p>
                         )}
-                        {item.url && (
-                          <a
-                            href={item.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#8c4e28] underline decoration-dashed underline-offset-3 hover:decoration-solid dark:text-[#efe3cf]"
-                          >
-                            <span>
-                              {item.kind === "certificate"
-                                ? "Verify credential"
-                                : "View reference"}
-                            </span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </a>
+                        {item.links && item.links.length > 0 && (
+                          <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                            {item.links.map((link) => (
+                              <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#8c4e28] underline decoration-dashed underline-offset-3 hover:decoration-solid dark:text-[#efe3cf]"
+                              >
+                                <span>{link.label}</span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </a>
+                            ))}
+                          </div>
                         )}
                       </motion.div>
                     )}
